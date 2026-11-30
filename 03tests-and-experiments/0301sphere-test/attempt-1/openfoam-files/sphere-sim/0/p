@@ -32,7 +32,12 @@ boundaryField
         value           uniform $pRef;
     }
 
-    wall
+    walls
+    {
+        type            zeroGradient;
+    }
+
+    sphere
     {
         type            zeroGradient;
     }

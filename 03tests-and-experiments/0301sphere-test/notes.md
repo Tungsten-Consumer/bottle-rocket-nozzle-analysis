@@ -22,6 +22,8 @@ fluid domain is a 50x50x50cm box
 
 
 
-* now to run the simulation 
-* 
+* now to configure the config files
+* i have found that in the boundary file within the mesh, there is an extra patch, walls and sphere, so i must rename some and add one extra to the u and p files.
+* i made the walls and sphere impenetrable, and left the inlet and outlet unchanged, as they were already configured
+* physicalProperties was already configured properly, and it contains viscosity, so ill change it whenever i need to for future sims
 

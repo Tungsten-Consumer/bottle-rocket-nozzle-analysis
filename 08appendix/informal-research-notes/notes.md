@@ -1,3 +1,7 @@
+Mesh Creation
+
+
+
 5.1 Mesh Description
 
 * openfoam turns a shape into discreet "cells"
@@ -29,9 +33,30 @@
 * I just realized that the user guide does not say how use snappyhexmesh, just how it works and what the parameters mean
 * the file just has the generation params, which i will not touch for now
 * insidepoint needs to be inbetween the boundaries of the fluid and the object
-* 
 
 
+
+
+
+4.2 Dimensions (within p and U)
+
+* the dimensions within the files, with the numbers being an array, with \[]. 
+* the values in such are represented in a specific order, being mass (kg), length (m), time (s), temperature (K), quantity (mol), current (A), and luminous intensity (cd) in that order
+* within the U file, it looks something like \[0 1 -1 0 0 0 0], with m and s being filled. these are the exponents for each, being m/s, or m^1\*s^-1
+* the p file has \[0 2 -2 0 0 0 0], meaning m^2/s^2, or m^2\*s^-2
+* this is to define units within other config files
+
+
+
+
+
+Boundary fields (within p and U)
+
+* noSlip: https://doc.openfoam.com/2312/tools/processing/boundary-conditions/rtm/derived/wall/noSlip/?utm\_source=chatgpt.com
+* sets fluid velocity to zero at the surface
+* zeroGradient: https://doc.cfd.direct/openfoam/user-guide-v13/basic-boundary-conditions#x36-1970006.3
+* in U's case, it means that the normal gradient is zero, meaning that the fluid will not phase through the wall, which is supposed to be solid
+* for p's case, it is merely a continuation of the condition that the fluid is incompressible, just for the boundaries
 
 
 

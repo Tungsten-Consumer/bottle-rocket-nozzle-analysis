@@ -13,7 +13,7 @@ FoamFile
 }
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
-Uinlet          0.015;
+flowVelocity          1; //the speed variable, as defined by the units within the dimensions variable, in m/s
 
 dimensions      [0 1 -1 0 0 0 0];
 
@@ -24,7 +24,7 @@ boundaryField
     inlet
     {
         type            fixedValue;
-        value           uniform ($Uinlet 0 0);
+        value           uniform ($flowVelocity 0 0);
     }
 
     outlet
@@ -32,10 +32,16 @@ boundaryField
         type            zeroGradient;
     }
 
-    wall
+    walls
     {
         type            noSlip;
     }
+
+    sphere
+    {
+        type            noSlip;
+    }
+
 
     #includeEtc "caseDicts/setConstraintTypes"
 }
