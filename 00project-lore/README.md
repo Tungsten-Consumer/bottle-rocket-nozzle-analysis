@@ -103,12 +103,34 @@ i have downloaded git for windows and im getting git lfs to store some showcase 
 
 
 
+
 **2026-11-25 (Day 6)**
 
-to create the simulations for the interior of the bottle rocket, i will need to learn how to use arcs to create a cylender sorta shape with changing radii, with it curving in and out, also using the arcs within the blockmesh defined. i could use sets of four verticies, each corresponding to each change in radius. once i complete one, all i have to change is the width of the last set of verticies, correponding to a larger mouth of the nozzle. this radius of the mouth of the nozzle is the currently planned independant variable, with control varibles being: the shape of the rocket, the mass of the rocket, the pressure of the air in the rocket, the amount of water within the rocket, the mass of the nozzle, the length of the nozzle. the planned independant variables will be the average trajectory height of the rocket, the range of that, the distance the rocket travelled, the range of that, and an analysis of the trajectory that the rocket travelled, which will be for determining predictability and stability qualitatively until i find out a way to do it quantitatively. 
+to create the simulations for the interior of the bottle rocket, i will need to learn how to use arcs to create a cylinder sorta shape with changing radii, with it curving in and out, also using the arcs within the blockmesh defined. i could use sets of four vertices, each corresponding to each change in radius. once i complete one, all i have to change is the width of the last set of verticies, corresponding to a larger mouth of the nozzle. this radius of the mouth of the nozzle is the currently planned independent variable, with control varibles being: the shape of the rocket, the mass of the rocket, the pressure of the air in the rocket, the amount of water within the rocket, the mass of the nozzle, the length of the nozzle. the planned independent variables will be the average trajectory height of the rocket, the range of that, the distance the rocket travelled, the range of that, and an analysis of the trajectory that the rocket travelled, which will be for determining predictability and stability qualitatively until i find out a way to do it quantitatively.
 
 and its been a week of setup and thinking just to get the mesh of a sphere in a cube, i sure hope making all the other rocket meshes will be easy after i make the base test project
 
-i think i could also do some analysis on how the drag force breaks down when the air flows on the bottle rocket. what i will do is test it on several different oblique angles ata a uniform distance apart, to construct an arbitrary function of the drag force components based off the angle of the rocket against the movement of the wind, and stuff that into the function that i will use to predict the flight path. i will also use the force data from the simulations at dufferent times and pressures and sub those into the net force function to determine flight trajectory. i will also need a function that relates mass of the rocket to time too, which will also be used in the fluid sims to determine the force. 
+
+
+i think i could also do some analysis on how the drag force breaks down when the air flows on the bottle rocket. what i will do is test it on several different oblique angles at a uniform distance apart, to construct an arbitrary function of the drag force components based off the angle of the rocket against the movement of the wind, and stuff that into the function that i will use to predict the flight path. i will also use the force data from the simulations at different times and pressures and sub those into the net force function to determine flight trajectory. i will also need a function that relates mass of the rocket to time too, which will also be used in the fluid sims to determine the force.
+
+
 
 i like the r=1cm sphere, i hope it actually works for one. i really need to figure out the config files somehow.
+
+
+
+**2026-11-29 (Day 7)**
+
+i have started on the config files, and after looking, it isn't too too bad. this is a good sign for the other config files, and hopefully i can try the fluid solver soon enough.
+
+
+
+i also never have to config most of the files later, as i would already know what i am doing, and i can just tweak/alter some of the files to how i need it, especially after i config the internal rocket meshes and conditions. i have also learnt of the existence of potential interactions between two separate fluids, with gravity being an extra feature i can put in sims, as there exists some dam break scenario within the tutorial, as shown within the user guide. this means i can do a more wholistic simulation of a bottle rocket, where the water and the air interacts with eachother, with gravity influencing it too, but thats if i attempt something like that, which i have yet to decide on.
+
+
+
+ill do some more configuring next time
+
+
+

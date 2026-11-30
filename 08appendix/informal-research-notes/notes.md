@@ -60,3 +60,12 @@ Boundary fields (within p and U)
 
 
 
+
+
+physicalProperties:
+
+* transportModel: seeing that it is Newtonian, it seems quite self-explanatory. this means that the fluid is a Newtonian fluid, not something weird like ooblek or something
+* nu: literally the kinematic viscosity, looking up air's viscosity, it is 0.000015 m^2/s
+
+
+
