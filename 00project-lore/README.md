@@ -146,5 +146,9 @@ i have a new design that i want to try for the bottle rocket launcher, where ins
 
 **2026-12-08 (Day 9)**
 
+i have done more config configuration, with momentumTransport being finished, along with a variable modification in forceCoeffsIncompressible. however, i have uncovered a potentially critical problem, that i currently do know the magnitude of severity, as even though the sphere mesh did pass the basic test, i did a more detailed checkmesh after i tried to measure orthogonality og the mesh for laplacianschemes, and it failed two checks. i had openfoam make some vtk files and opened them in paraview, and i found some weird artifacts on the surface and surrounding the sphere, where the concavecells lowkey remind me of the minecraft conduit. this may be potentially serious, and i am considering regenerating the mesh with much tighter restrictions, as the given ones do not seem to be sufficient. now i have to figure out how to make git lms store my actual model files, so i can outline the artifacts and show the exact model that was generated. these files are ginormous by the way. while i go and understand what the actual heck is going on, i will continue with some file configuration, like fvsolution, and forcecoeffsincompressible, and hopefully get those ready while i fix my model so i can continue with fvschemes.
 
+
+
+HOWEVER there is one silver lining, because the boundary from the blockmesh seems to have zero problems, which means that it seems like setting up boundaries will be much easier, and therefore setting up the interior of the bottle rocket as a set of these boundaries. but this may also imply that finding the drag of the bottle rocket geometry may be a gigantic headache, but i might just rotate the wind tunnel about the rocket, rather than generating a new model for every tested angle. this is for me to figure out lift and drag forces when the bottle is on an angle.
 
