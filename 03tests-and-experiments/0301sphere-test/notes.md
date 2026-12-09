@@ -26,4 +26,33 @@ fluid domain is a 50x50x50cm box
 * i have found that in the boundary file within the mesh, there is an extra patch, walls and sphere, so i must rename some and add one extra to the u and p files.
 * i made the walls and sphere impenetrable, and left the inlet and outlet unchanged, as they were already configured
 * physicalProperties was already configured properly, and it contains viscosity, so ill change it whenever i need to for future sims
+* determined what kind of simulation ill use based off my parameters
+* my fluid inlet velocity is 1m/s, the fluid viscosity is 0.000015 m^2/s (because its air), and the greatest length perpendicular to the flow is 2cm, as it is a sphere that is has r=1cm
+* this means that Re = (1m/s)(0.02m)/(0.000015m^2/s) = 1333.333... (for how many sig digs openFOAM is accurate to)
+* this means the inertial forces are fairly dominant, so it will not be laminar (vorticies)
+* however, i will run both laminar and RAS to see which one is better, to test for the actual simulations later. i will change the simulation type of momentumTransport to RAS for the second attempt, and leave the first attempt laminar
+
+
+
+* ddtSchemes is set to steadyState, which means d/dt=0, which means nothing ever changes with respect to time (find an solution frozen in time)
+* Euler is just normal euler's method of numeric approximation of differential equations, with accuracy up to df/dt (first order, time dependant)
+* backwards needs a third time step to approximate concavity, raching accuracy of up to d^2f/dt^2 (second order, time dependant)
+* ill use backwards
+
+
+
+* gradschemes
+
+
+
+* divschemes is set default to none, as they are "fundementally different" which i am assuming means that this tutorial doesn't have anything to do with this, and therefore i will not set it to anything else for now
+
+
+
+* laplacian schemes are determined by orthogonality, or how well they align with the adjacent cell walls. i wanted to check orthagonality through checkMesh, but came up with an error. i found that a varible name i changed was used in the forcecoeffsincompressible, and changed it. max non-orthogonality is \~47 deg, and the average is \~1.72 deg. i then ran a check for all geometries and it failed 2 tests, then i made it write surfaces using -allGeometry and -writeSurfaces, and got some vtk files. these can be opened in paraview. one of them is a weird cloud of squares, and others are just random faces that are faced weirdly. comparing it to a case.foam, they are weird geometrical protrusions or artifacts of the edge of the sphere, and not a part of the sphere itself. and the lowqualitytetfaces are a weird ring of cubes
+* it has revealed some problems with my mesh. i will investigate next time (i will delete this)
+
+
+
+* interpolation schemes are almost always linear, so i am not changing it, as this is very very unlikely to be an exception
 

@@ -140,3 +140,11 @@ ill do some more configuring next time
 
 i have a new design that i want to try for the bottle rocket launcher, where instead of the o-ring being on the interior of the mouth, it is on the outside of the bottle, with the pipe being approximately the width of the full bottle itself. the height will be up to about half way, enough to secure the bottle in place but not cause unnecessary collisions, and enough to fill it. the main holder will be a cylindrical container with a sealed floor, with water filled up to the water line. how i will insert the air is through a small and thin tube that goes just past the mouth of the bottle. it is not attached to the bottle, but fixed to the bottom of the launcher container. this is to build the pressure within the bottle. also to prevent the water from being displaced by the air, the o-ring needs to be airtight, and to prevent having air pockets causing problems, the o-ring should be on the water level or below, no air pockets other than the one in the bottle. the small air pipe will be attached to some pump, either the electrical one that i have, or a bike pump. the attachment will be on top to secure the rocket in place until launch. there will be 2-4 prongs that put pressure from above onto the rocket. the rocket nosecone will be 3d-printed, with some ledges for these prongs to go on to. this will all be for custom diameters for the nozzle, especially the smaller ones. also i realized that larger diameters may not have too much of an effect, as a water stream doesn't really expand all too much, other than Bernoulli's law or something. therefore i should have only one larger-than-mouth nozzle, and one size-of-mouth nozzle.
 
+
+
+
+
+**2026-12-08 (Day 9)**
+
+
+

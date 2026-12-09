@@ -65,7 +65,7 @@ divSchemes
     div(((rho*nuEff)*dev2(T(grad(U))))) Gauss linear;
 }
 
-laplacianSchemes
+laplacianSchemes //i gotta fix the mesh first
 {
     default         Gauss linear corrected;
 }

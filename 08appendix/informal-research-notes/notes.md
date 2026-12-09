@@ -40,7 +40,7 @@ Mesh Creation
 
 4.2 Dimensions (within p and U)
 
-* the dimensions within the files, with the numbers being an array, with \[]. 
+* the dimensions within the files, with the numbers being an array, with \[].
 * the values in such are represented in a specific order, being mass (kg), length (m), time (s), temperature (K), quantity (mol), current (A), and luminous intensity (cd) in that order
 * within the U file, it looks something like \[0 1 -1 0 0 0 0], with m and s being filled. these are the exponents for each, being m/s, or m^1\*s^-1
 * the p file has \[0 2 -2 0 0 0 0], meaning m^2/s^2, or m^2\*s^-2
@@ -68,4 +68,16 @@ physicalProperties:
 * nu: literally the kinematic viscosity, looking up air's viscosity, it is 0.000015 m^2/s
 
 
+
+momentumTransport:
+
+* pick between laminar, RAS and LAS depending on the Reynold's number, what you want from the simulation (laminar, laminar approximations, or full simulations)
+* I believe the file is set up for all three already, so i think you can just pick, but i am just assuming
+
+
+
+fvSchemes:
+
+* ddtSchemes is if you want the solution to be time-dependant, or steadyState, with steadyState being best for laminar simulations
+* 
 

@@ -14,7 +14,7 @@ Description
 
 patches     (cylinder);
 
-magUInf     $../0/U!Uinlet;
+magUInf     $../0/U!flowVelocity;
 Aref        $../system/blockMeshDict!projArea;
 dragDir     (1 0 0);
 liftDir     (0 1 0);
