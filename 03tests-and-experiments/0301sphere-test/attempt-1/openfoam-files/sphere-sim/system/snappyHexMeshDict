@@ -41,7 +41,7 @@ castellatedMeshControls
     {
         sphere
         {
-            level (3 4);
+            level (4 5); //much higher refinement than last time (bigger number)
             patchInfo
             {
                 type wall;
@@ -53,34 +53,39 @@ castellatedMeshControls
     {
     }
 
-    insidePoint (0.04 0 0); //outside object but inside boundary, must be a point in the fluid
+    insidePoint (0.15 0 0); //outside object but inside boundary, must be a point in the fluid (moved inside point much further out)
 }
 
-//i am leaving this unchanged
+//i am no longer leaving this unchanged
 
 snapControls
 {
     // Number of patch smoothing iterations before finding correspondence
     // to surface
-    nSmoothPatch 3;
+    // increased smoothness (smooth is good, concave is bad, need more smoothness, so bigger number)
+    nSmoothPatch 5;
 
     // Maximum relative distance for points to be attracted by surface.
     // True distance is this factor times local maximum edge length.
     // Note: changed(corrected) w.r.t 17x! (17x used 2* tolerance)
-    tolerance 3.0;
+    // must reduce tolerance, high tolerance causing weird stuff to pass by
+    tolerance 2.0;
 
     // Number of mesh displacement relaxation iterations.
-    nSolveIter 30;
+    // more iterations --> better (i think) 30-->50
+    nSolveIter 100;
 
     // Maximum number of snapping relaxation iterations. Should stop
     // before upon reaching a correct mesh.
-    nRelaxIter 5;
+    // same as above, 5-->6
+    nRelaxIter 6;
 
     // Feature snapping
 
         // Number of feature edge snapping iterations.
         // Leave out altogether to disable.
-        nFeatureSnapIter 15;
+	// 15 --> 20
+        nFeatureSnapIter 20;
 
         // Detect (geometric only) features by sampling the surface
         // (default=false).
