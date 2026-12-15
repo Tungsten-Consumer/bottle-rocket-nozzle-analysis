@@ -1,2 +1,2 @@
 *.mp4 filter=lfs diff=lfs merge=lfs -text
-bottle-rocket-nozzle-analysis/03tests-and-experiments/0301sphere-test/attempt-1/openfoam-files/sphere-sim/constant/polyMesh/* filter=lfs diff=lfs merge=lfs -text
+03tests-and-experiments/0301sphere-test/attempt-1/openfoam-files/sphere-sim/constant/polyMesh/* filter=lfs diff=lfs merge=lfs -text
