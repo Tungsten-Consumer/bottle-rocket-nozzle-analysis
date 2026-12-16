@@ -10,6 +10,10 @@ This project is an analysis of different bottle rocket nozzle geometries using F
 
 
 
+The version of OpenFOAM that this project uses is OpenFOAM v13.
+
+
+
 ##### \[IMPORTANT]
 
 
