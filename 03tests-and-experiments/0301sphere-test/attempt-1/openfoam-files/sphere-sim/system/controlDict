@@ -21,9 +21,9 @@ startTime       0;
 
 stopAt          endTime;
 
-endTime         5000;
+endTime         20; //changed seconds from 5000s --> 20s
 
-deltaT          1;
+deltaT          0.0002; //delta t was way too high, it would travel at 50x sphere diameter if delta t was one second. ill start by having it travel 1% of the sphere diameter at once, so dt will be 0.0002, or 1/5000 of a second
 
 writeControl    runTime;
 

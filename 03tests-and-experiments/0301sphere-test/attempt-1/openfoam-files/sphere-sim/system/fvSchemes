@@ -16,7 +16,7 @@ FoamFile
 ddtSchemes
 {
     // For transient, replace steadyState, e.g. with Euler
-    default         steadyState;
+    default         backward; //changed to backward, to get transient. backward is accurate to the second degree, while euler is only accurate to one. i chose backward
 }
 
 gradSchemes

@@ -51,8 +51,18 @@ fluid domain is a 50x50x50cm box
 
 * laplacian schemes are determined by orthogonality, or how well they align with the adjacent cell walls. i wanted to check orthagonality through checkMesh, but came up with an error. i found that a varible name i changed was used in the forcecoeffsincompressible, and changed it. max non-orthogonality is \~47 deg, and the average is \~1.72 deg. i then ran a check for all geometries and it failed 2 tests, then i made it write surfaces using -allGeometry and -writeSurfaces, and got some vtk files. these can be opened in paraview. one of them is a weird cloud of squares, and others are just random faces that are faced weirdly. comparing it to a case.foam, they are weird geometrical protrusions or artifacts of the edge of the sphere, and not a part of the sphere itself. and the lowqualitytetfaces are a weird ring of cubes
 * it has revealed some problems with my mesh. i will investigate next time (i will delete this)
+* i have refined snappy, and got the EXACT SAME PROBLEM, i will be testing whether or not further refinement is necessary once i attempt the fluid flow simulation
 
 
 
 * interpolation schemes are almost always linear, so i am not changing it, as this is very very unlikely to be an exception
+
+
+
+* i believe that the other things within the fvSchemes relate to the actual solver itself, and since it was already configured to be an incompressible flow solver, as it relates to gradients and Laplacians, it would better be left alone, as changing the solver from transient to not transient within this file is a matter of changing ddtschemes
+
+
+
+* fvsolution already has logic set up for transient and steady state solutions within the incompressiblefluids solver, and i think it should not be touched as it is already set up.
+* controldict has the solution model: incompressiblefluid, and the timestep settings, with start+end points, and deltat variables. i have changed both to be better suited for the model.
 

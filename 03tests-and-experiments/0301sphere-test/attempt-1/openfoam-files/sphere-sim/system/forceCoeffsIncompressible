@@ -10,19 +10,21 @@ Description
     specified patches for a case where the solver is incompressible (pressure
     is kinematic, e.g. m^2/s^2).
 
+	This is absolutely perfect for my application for calculating drag force
+
 \*---------------------------------------------------------------------------*/
 
-patches     (cylinder);
+patches     (sphere); //changed patch that drag will be calculated on (the sphere boundary wall patch)
 
 magUInf     $../0/U!flowVelocity;
 Aref        $../system/blockMeshDict!projArea;
-dragDir     (1 0 0);
-liftDir     (0 1 0);
+dragDir     (1 0 0); //x direction, perfect for finding the drag coefficient
+liftDir     (0 1 0); //irrelevant, i could either just use pythagoras' to find the magnitude of the force on the ball, or just ignore it
 
 // Moment calculation parameters
 lRef        $../system/blockMeshDict!diameter;
 CofR        (0 0 0);
-pitchAxis   (0 1 0);
+pitchAxis   (0 1 0); //irrelevant, i could either just use pythagoras' to find the magnitude of the force on the ball, or just ignore it
 
 #includeEtc "caseDicts/functions/forces/forceCoeffsIncompressible.cfg"
 
