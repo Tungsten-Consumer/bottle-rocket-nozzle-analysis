@@ -80,5 +80,12 @@ fluid domain is a 50x50x50cm box
 
 * now i have to make an decomposepardict or something to run -parallel
 * ill use foamget from https://doc.cfd.direct/openfoam/user-guide-v13/running-applications-parallel to get an example, and modify it
-* 
+* i will use the scotch method of decomposition, because it does every geometry thing automatically for me, which means less set-up
+* i modified so that openfoam uses 16 processors instead of 1, and i generated the dicts using decomposePar -force
+* time to run mpirun -np 16 foamRun -parallel > sphere-sim-parallel-log-np16.log 2>\&1 \&, as i need to use mpirun -np 16 because of https://doc.cfd.direct/openfoam/user-guide-v13/running-applications-parallel saying that -np is followed by number of processors, and the rest of the foamrun command is in the next argument, with -parallel at the end.     
+ mpirun --hostfile <machines> -np <nProcs> <foamExec> <otherArgs> -parallel > log \&
+
+
+
+* REMEMBER np = 16. if you want to change this, remember to delete all the processor directories and run decomposePar -force after setting up the decomposeParDict file, i said it in the commit
 
