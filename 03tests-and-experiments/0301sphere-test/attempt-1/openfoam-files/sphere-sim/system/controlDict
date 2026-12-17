@@ -25,9 +25,9 @@ endTime         20; //changed seconds from 5000s --> 20s
 
 deltaT          0.0002; //delta t was way too high, it would travel at 50x sphere diameter if delta t was one second. ill start by having it travel 1% of the sphere diameter at once, so dt will be 0.0002, or 1/5000 of a second
 
-writeControl    runTime;
+writeControl    timeStep; //changed to timestep, so that instead of simulated seconds, it is simulated steps
 
-writeInterval   500;
+writeInterval   100; //changed it so that it writes 100 steps at a time, so there are 1000 frames for paraview
 
 purgeWrite      0;
 

@@ -66,3 +66,19 @@ fluid domain is a 50x50x50cm box
 * fvsolution already has logic set up for transient and steady state solutions within the incompressiblefluids solver, and i think it should not be touched as it is already set up.
 * controldict has the solution model: incompressiblefluid, and the timestep settings, with start+end points, and deltat variables. i have changed both to be better suited for the model.
 
+
+
+* now to run the file. https://www.gnu.org/software/bash/manual/html\_node/Redirections.html says that i need to add 2>\&1 to the file, to log any errors to the file that the regular output goes, and https://doc.cfd.direct/openfoam/user-guide-v13/running-applications says i need to add a filename foamRun > log \&, where log is the designated log file, which ill name sphere-sim-log.txt. https://www.gnu.org/software/bash/manual/html\_node/Lists.html?utm\_source=chatgpt.com says i also need to add \& at the end to run it in the background
+* i will now run it once and see what happens
+
+
+
+* OKAY it is only using 5% of my cpu, and likely only one processor because i haven't run parallel, so i need to do that or it will take 9 days to complete. as ExecutionTime = 286.99785s  ClockTime = 287s  Time = 0.0072s.
+* i will now kill it
+
+
+
+* now i have to make an decomposepardict or something to run -parallel
+* ill use foamget from https://doc.cfd.direct/openfoam/user-guide-v13/running-applications-parallel to get an example, and modify it
+* 
+
