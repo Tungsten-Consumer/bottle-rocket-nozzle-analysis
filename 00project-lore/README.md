@@ -174,3 +174,19 @@ i have finally finished the config of the config files, so that the fluid solver
 
 i have finished configuration, and i have also found out how to run processors in parallel to speed it up. i learned that 16x the processors will take 3x less time, as my original time estimate was \~10 days of simulation time. now its \~3 days. my figure is ExecutionTime = 861.31065 s  ClockTime = 862 s  Time = 0.0688s. where time is simulated time elapsed, and execution time is actual real time passed. my cpu usage is at 50%, and my ram usage is elevated. my computer fans are high to keep cooling, and i expect my workroom to become a literal sauna. but, passive heating during the winter months, even though its literally lost energy from heat from processing. if i am to make this reproducible, ill need to heavily optimize this, and make sure the same lesson can be learnt with much less processing power. i can only do this however, by running this inefficient preliminary test, to gain valuable insights to how the software works. the log and simulation files are going to be ginormous, and ill have to definitely use lfs, as i expect this to be gigabytes. i hope i get a cool video out of this simulation at least. time to run this overnight and check the progress later.
 
+
+
+
+
+**2026-12-29 (Day 13)**
+
+i had a long hiatus from winter break, but now it is time to grind again. 
+
+
+
+the simulation has completed on the 19th in the afternoon, and there are 16 cores with each one of them storing each saved timestamp. i learned that i do not have enough disk space to reconstruct them, and reconstructing them would not make it smaller. i also realized too late that 16 processors might be slower than 8, as my cpu has 8p and 16e cores, where the 8 are much better, and adding more would just slow down the processing. next time, i will use 8 processors.
+
+
+
+i have finally finished post-processing setup and media generation for the simulation. it is also worth noting that the simulation files are around 200GB, blowing up the entire project repository to about 1000x the data usage on lfs, which is what i will not be doing, as the simulation can be generated if you download the project files and run the commands i did, which will be detailed in a report after i commit the media. for one of the videos of the simulation, i used a slice at y=0, and used a colour scale on the depicted cells to show the magnitude of the velocity (U) in the x direction, and it showed basic wakes breaking off in an oscillating pattern. if i wanted something accurate, i would have had to increase the amount of cells in the blockmesh, as they were much lower than my snappyhexmesh, which is why the resolution near the sphere was so much higher than far from the sphere. for the other video, i used arrows as vectors, with the colour being the magnitude of the velocity, and direction being the direction of the velocity, and the scale of the arrows are related to the magnitude of its components. this is to highlight the wake, as the wake doesn't travel perfectly straight, and as the velocity is oblique, it is shown as it has thickness, while the regular airstream travels almost straight down the x-axis, being super thin and skinny, making the regular flow almost invisible, but still visually there. next time, i will need to find the drag force, or calculate it, then calculate the drag coefficient, and compare it to a cited metric for the drag coefficient of a sphere, then ill have to finish up my notes, then compile everything into a report. this is a validation and exploratory report as i create my workflow method and template for future simulations
+
