@@ -6,7 +6,7 @@
 
 
 
-This project is an analysis of different bottle rocket nozzle geometries using FreeCAD, OpenFOAM CFD, Python + Jupyterlabs, and empirical data. This project is developed in part to be a science fair project, while also being reproducible and accessible to the public for any use within the terms of the GPL-3.0 license.
+This project is an analysis of different bottle rocket nozzle geometries using FreeCAD, OpenFOAM CFD, Python + Jupyterlabs + Wolfram Engine, and empirical data. This project is developed in part to be a science fair project, while also being reproducible and accessible to the public for any use within the terms of the GPL-3.0 license.
 
 
 

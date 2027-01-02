@@ -180,7 +180,7 @@ i have finished configuration, and i have also found out how to run processors i
 
 **2026-12-29 (Day 13)**
 
-i had a long hiatus from winter break, but now it is time to grind again. 
+i had a long hiatus from winter break, but now it is time to grind again.
 
 
 
@@ -189,4 +189,10 @@ the simulation has completed on the 19th in the afternoon, and there are 16 core
 
 
 i have finally finished post-processing setup and media generation for the simulation. it is also worth noting that the simulation files are around 200GB, blowing up the entire project repository to about 1000x the data usage on lfs, which is what i will not be doing, as the simulation can be generated if you download the project files and run the commands i did, which will be detailed in a report after i commit the media. for one of the videos of the simulation, i used a slice at y=0, and used a colour scale on the depicted cells to show the magnitude of the velocity (U) in the x direction, and it showed basic wakes breaking off in an oscillating pattern. if i wanted something accurate, i would have had to increase the amount of cells in the blockmesh, as they were much lower than my snappyhexmesh, which is why the resolution near the sphere was so much higher than far from the sphere. for the other video, i used arrows as vectors, with the colour being the magnitude of the velocity, and direction being the direction of the velocity, and the scale of the arrows are related to the magnitude of its components. this is to highlight the wake, as the wake doesn't travel perfectly straight, and as the velocity is oblique, it is shown as it has thickness, while the regular airstream travels almost straight down the x-axis, being super thin and skinny, making the regular flow almost invisible, but still visually there. next time, i will need to find the drag force, or calculate it, then calculate the drag coefficient, and compare it to a cited metric for the drag coefficient of a sphere, then ill have to finish up my notes, then compile everything into a report. this is a validation and exploratory report as i create my workflow method and template for future simulations
+
+
+
+**2027-01-01 and 2027-01-02 (Day 14)**
+
+i have done a few small things this time. i changed the .dat files from regular git to lfs because i forgot to earlier. i also realized that i forgot to set the force coeffs config, so i do not have any meaningful force or moment data, but that is fine because the current test is an exploratory test for drag coefficient, which has recorded data within forceCoeffs.dat as the drag coefficient itself, so i do not need the net force to calculate the drag coefficient. next time however, i should make sure that it is set up properly so i do get force data, which will be used to figure out trajectories. i have also pivoted to using jupyter, wolfram engine, and python as a way to graph data from my .dat, and i will need to set up a small script within the wolfram kernel to graph the drag coefficient, extract the mean, minimum, maximum, and prune out any weird artifacts or anomalies, especially at the start of the simulation. i will have to learn a bit of the mechanics behind wolfram engine, but hopefully i can start the report after im done analyzing. also happy new year, its the big 27 now.
 

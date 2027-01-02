@@ -82,10 +82,22 @@ fluid domain is a 50x50x50cm box
 * ill use foamget from https://doc.cfd.direct/openfoam/user-guide-v13/running-applications-parallel to get an example, and modify it
 * i will use the scotch method of decomposition, because it does every geometry thing automatically for me, which means less set-up
 * i modified so that openfoam uses 16 processors instead of 1, and i generated the dicts using decomposePar -force
-* time to run mpirun -np 16 foamRun -parallel > sphere-sim-parallel-log-np16.log 2>\&1 \&, as i need to use mpirun -np 16 because of https://doc.cfd.direct/openfoam/user-guide-v13/running-applications-parallel saying that -np is followed by number of processors, and the rest of the foamrun command is in the next argument, with -parallel at the end.     
- mpirun --hostfile <machines> -np <nProcs> <foamExec> <otherArgs> -parallel > log \&
+* time to run mpirun -np 16 foamRun -parallel > sphere-sim-parallel-log-np16.log 2>\&1 \&, as i need to use mpirun -np 16 because of https://doc.cfd.direct/openfoam/user-guide-v13/running-applications-parallel saying that -np is followed by number of processors, and the rest of the foamrun command is in the next argument, with -parallel at the end.  
+mpirun --hostfile <machines> -np <nProcs> <foamExec> <otherArgs> -parallel > log \&
 
 
 
 * REMEMBER np = 16. if you want to change this, remember to delete all the processor directories and run decomposePar -force after setting up the decomposeParDict file, i said it in the commit
+
+
+
+* i just realized that i forgot to change the patch from cylinder to sphere in forcesIncompressible, which caused all the forces listed to be fill of zeroes. but not to worry. https://doc.cfd.direct/openfoam/user-guide-v13/post-processing-functionality (7.3.3) has a list with the .dat name included, and https://cpp.openfoam.org/v13/foamPostProcess\_8C.html says that i can run foamPostProcess -func to execute it again. ill delete the garbage data file and try that
+* i realized that i cant do that when my simulation is deconstructed, and since i do not have the disc space required to reconstruct it, there is nothing i can do, but no worries. forces incompressible would state the pressure and viscous force and moment, which i do not need for my drag coefficient experiment, because forceCoeffs.dat already has Cd
+* i will now need to somehow plot Cd with respect to time and find the average and range
+
+
+
+
+
+
 
